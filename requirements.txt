@@ -1,0 +1,10 @@
+# Core dependencies for the Airfoil Selector for Wind Turbines.
+# Install into a virtual environment:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+neuralfoil>=0.3.3
+aerosandbox>=4.2.10
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+flask>=3.0

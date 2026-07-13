@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Generated outputs
+runs/
+results/
+
+# Downloaded airfoil cache (re-fetched from airfoiltools.com on demand)
+airfoils/*.dat
+airfoils/_catalogue.txt
+
+# Third-party copyrighted material — not redistributed
+Research Papers/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Empty scratch file
+untitled.md
+
+# OS
+.DS_Store
