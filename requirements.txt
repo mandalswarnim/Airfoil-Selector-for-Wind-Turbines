@@ -8,3 +8,4 @@ scipy>=1.11
 pandas>=2.0
 matplotlib>=3.8
 flask>=3.0
+gunicorn>=21.2   # production WSGI server used in the Docker/Spaces deployment

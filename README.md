@@ -1,3 +1,13 @@
+---
+title: VAWT Airfoil Selector
+emoji: 🌀
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Airfoil Selector for Wind Turbines
 
 Given a site's real wind data, this tool ranks candidate airfoils by how much

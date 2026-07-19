@@ -1,0 +1,13 @@
+# Keep the Space image small and the build fast.
+.venv/
+.git/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Research Papers/
+runs/
+results/
+airfoils/*.dat
+airfoils/_catalogue.txt
+*.ipynb
+.DS_Store

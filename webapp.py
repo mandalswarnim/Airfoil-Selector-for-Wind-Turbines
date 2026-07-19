@@ -20,7 +20,7 @@ import traceback
 import uuid
 
 import pandas as pd
-from flask import (Flask, abort, redirect, request,
+from flask import (Flask, Response, abort, redirect, request,
                    send_from_directory, url_for)
 from werkzeug.utils import secure_filename
 
@@ -36,6 +36,23 @@ UPLOAD_DIR.mkdir(exist_ok=True)
 
 app = Flask(__name__)
 JOBS = {}  # id -> dict(state, done, total, current, error, out_dir, meta)
+
+# Optional shared-password gate. When APP_PASSWORD is set (e.g. on a public
+# host), every page requires HTTP basic auth with that password; the username
+# is ignored. Left unset locally, so localhost use is unchanged.
+APP_PASSWORD = os.environ.get("APP_PASSWORD", "")
+
+
+@app.before_request
+def _require_password():
+    if not APP_PASSWORD:
+        return  # auth disabled (e.g. local development)
+    auth = request.authorization
+    if auth and auth.password == APP_PASSWORD:
+        return
+    return Response(
+        "Password required.", 401,
+        {"WWW-Authenticate": 'Basic realm="VAWT Airfoil Selector"'})
 
 PAGE = """<!doctype html>
 <html><head><meta charset="utf-8"><title>{title}</title>{head}
